@@ -1,0 +1,156 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<style>
+    body {
+        background: #f4f6fb;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #222;
+    }
+
+    .live-badge {
+        background: #111;
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    /* CARD DESIGN */
+    .stat-card {
+        border-radius: 18px;
+        padding: 25px;
+        color: white;
+        border: none;
+        transition: 0.3s;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(0,0,0,0.15);
+        }
+
+        .stat-card h6 {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+    /* ICON */
+    .card-icon {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        font-size: 32px;
+        opacity: 0.3;
+    }
+
+    /* COLOR THEMES */
+    .users {
+        background: linear-gradient(45deg,#667eea,#764ba2);
+    }
+
+    .owners {
+        background: linear-gradient(45deg,#ff758c,#ff7eb3);
+    }
+
+    .restaurants {
+        background: linear-gradient(45deg,#43cea2,#185a9d);
+    }
+
+    .foods {
+        background: linear-gradient(45deg,#f7971e,#ffd200);
+    }
+
+    .orders {
+        background: linear-gradient(45deg,#00c6ff,#0072ff);
+    }
+
+    .revenue {
+        background: linear-gradient(45deg,#11998e,#38ef7d);
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <div class="dashboard-title">📊 Admin Control Center</div>
+        <div class="live-badge">Live System Data</div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="row g-4">
+
+        <div class="col-md-4 col-lg-2">
+            <div class="stat-card users">
+                <i class="fa fa-users card-icon"></i>
+                <h6>Total Users</h6>
+                <h2 id="users">@ViewBag.Users</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="stat-card owners">
+                <i class="fa fa-user-tie card-icon"></i>
+                <h6>Owners</h6>
+                <h2 id="owners">@ViewBag.Owners</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="stat-card restaurants">
+                <i class="fa fa-store card-icon"></i>
+                <h6>Restaurants</h6>
+                <h2 id="restaurants">@ViewBag.Restaurants</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="stat-card foods">
+                <i class="fa fa-burger card-icon"></i>
+                <h6>Foods</h6>
+                <h2 id="foods">@ViewBag.Foods</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="stat-card orders">
+                <i class="fa fa-box card-icon"></i>
+                <h6>Orders</h6>
+                <h2 id="orders">@ViewBag.Orders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-2">
+            <div class="stat-card revenue">
+                <i class="fa fa-rupee-sign card-icon"></i>
+                <h6>Revenue</h6>
+                <h2>₹<span id="revenue">@ViewBag.Revenue</span></h2>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,273 @@
+﻿@model OnlineFoodDeliveryApp.Models.User
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>FoodExpress - Register</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins',sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: black;
+        }
+
+        /* SPLIT SCREEN */
+        .wrapper {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* LEFT IMAGE */
+        .left {
+            flex: 1;
+            background: url('/Content/LoginImages/Register2.png') no-repeat center center;
+            background-size: cover;
+        }
+
+        /* RIGHT PANEL */
+        .right {
+            width: 420px;
+            background: #0f0f0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* REGISTER CARD */
+        .register-box {
+            width: 90%;
+            max-width: 360px;
+            background: #151515;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 0 40px rgba(255,106,0,0.35);
+            color: white;
+        }
+
+        /* LOGO */
+        .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #ff6a00;
+        }
+
+        /* LABEL */
+        label {
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 4px;
+            margin-top: 8px;
+        }
+
+        /* INPUT */
+        .form-control {
+            background: #262626;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 12px;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+            .form-control:focus {
+                background: #262626;
+                color: white;
+                border: 1px solid #ff6a00;
+                box-shadow: 0 0 8px #ff6a00;
+            }
+
+        ::placeholder {
+            color: #aaa !important;
+            opacity: 1;
+        }
+
+        /* BUTTON */
+        .btn-theme {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg,#ff6a00,#ff2e00);
+            font-weight: 600;
+            color: white;
+            margin-top: 10px;
+        }
+
+            .btn-theme:hover {
+                background: linear-gradient(45deg,#ff2e00,#ff6a00);
+            }
+
+        /* OTP BOX */
+        .otp-box {
+            background: #101010;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        /* LINKS */
+        .links {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+            .links a {
+                color: #aaa;
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+                .links a:hover {
+                    color: #ff6a00;
+                }
+
+        .msg {
+            color: #ff4d4d;
+            text-align: center;
+        }
+
+        .success {
+            color: #00e676;
+            text-align: center;
+        }
+
+        /* PASSWORD EYE */
+        .pass-wrap {
+            position: relative;
+        }
+
+        .eye {
+            position: absolute;
+            right: 15px;
+            top: 38px;
+            cursor: pointer;
+            color: #ff6a00;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <!-- LEFT IMAGE -->
+        <div class="left"></div>
+
+        <!-- RIGHT REGISTER -->
+        <div class="right">
+
+            <div class="register-box">
+
+                <div class="logo">🍔 FoodExpress</div>
+
+                <form method="post" onsubmit="return validatePasswords()">
+
+                    <label>Full Name</label>
+                    <input name="Name" class="form-control"
+                           placeholder="Enter full name"
+                           value="@(Model!=null?Model.Name:"")" required />
+
+                    <label>Email</label>
+                    <input name="Email" class="form-control"
+                           placeholder="Enter email"
+                           value="@(Model!=null?Model.Email:"")" required />
+
+                    <label>Password</label>
+                    <div class="pass-wrap">
+                        <input type="password" id="password" name="Password"
+                               class="form-control" placeholder="Enter password" required />
+                        <span class="eye" onclick="togglePass()">👁</span>
+                    </div>
+
+                    <input type="hidden" id="hiddenPass" value="@ViewBag.Pass" />
+
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                           class="form-control"
+                           placeholder="Confirm password" required />
+
+                    <label>Phone</label>
+                    <input name="Phone" class="form-control"
+                           placeholder="Enter phone number"
+                           value="@(Model!=null?Model.Phone:"")" />
+
+                    <button class="btn-theme">Generate OTP</button>
+
+                    <div class="msg">@ViewBag.Error</div>
+                    <div class="success">@ViewBag.Msg</div>
+                    <div class="success">@ViewBag.Success</div>
+
+                    @if (ViewBag.ShowOTP != null)
+                    {
+                        <div class="otp-box">
+                            <div style="color:#00e676;font-weight:600">
+                                Demo OTP: @ViewBag.DemoOTP
+                            </div>
+
+                            <input type="text" name="otp"
+                                   class="form-control mt-2"
+                                   placeholder="Enter OTP" required />
+
+                            <button class="btn-theme mt-2">
+                                Verify & Register
+                            </button>
+                        </div>
+                    }
+                </form>
+
+                <div class="links">
+                    <a href="/Account/Login">Already have account? Login</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function validatePasswords() {
+            var pass = document.getElementById("password").value;
+            var confirm = document.getElementById("confirmPassword").value;
+
+            if (pass !== confirm) {
+                alert("Passwords do not match");
+                return false;
+            }
+            return true;
+        }
+
+        function togglePass() {
+            var x = document.getElementById("password");
+            x.type = x.type === "password" ? "text" : "password";
+        }
+
+        window.onload = function () {
+            var stored = document.getElementById("hiddenPass").value;
+            if (stored !== "") {
+                document.getElementById("password").value = stored;
+                document.getElementById("confirmPassword").value = stored;
+            }
+        };
+    </script>
+
+</body>
+</html>

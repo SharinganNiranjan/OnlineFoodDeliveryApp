@@ -1,0 +1,42 @@
+﻿
+@model List<OnlineFoodDeliveryApp.Models.Food>
+
+<h2 style="text-align:center">🍔 My Food Items</h2>
+
+<a href="/Restaurant/AddFood" class="btn btn-success">+ Add New Food</a>
+<br />
+<br />
+
+<table class="table table-bordered">
+    <tr style="background:black;color:white">
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Type</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td>
+                <img src="@f.ImageUrl" width="80" height="60" />
+            </td>
+            <td>@f.FoodName</td>
+            <td>₹@f.Price</td>
+            <td>
+                @(f.IsVeg ? "🟢 Veg" : "🔴 Non Veg")
+            </td>
+
+            <td>
+                <a href="/Restaurant/EditFood/@f.FoodId"
+                   class="btn btn-primary btn-sm">Edit</a>
+
+                <a href="/Restaurant/DeleteFood/@f.FoodId"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this food?')">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
+

@@ -1,0 +1,31 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("AddAddress", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <label>Full Address</label>
+    <input name="FullAddress" class="form-control" required />
+
+    <label class="mt-2">City</label>
+    <input name="City" class="form-control" required />
+
+    <label class="mt-2">Pincode</label>
+    <input name="Pincode" class="form-control" required />
+
+    <label class="mt-2">Landmark</label>
+    <input name="Landmark" class="form-control" />
+
+    <label class="mt-2">Address Type</label>
+    <select name="AddressType" class="form-control">
+        <option>Home</option>
+        <option>Work</option>
+        <option>Hostel</option>
+    </select>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Save Address</button>
+    <a href="/Home/MyAddresses" class="btn btn-dark">Back</a>
+}

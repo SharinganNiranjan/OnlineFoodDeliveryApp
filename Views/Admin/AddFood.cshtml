@@ -1,0 +1,45 @@
+﻿@model OnlineFoodDeliveryApp.Models.Food
+@{
+    ViewBag.Title = "Add Food Item 🍔";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>Add Food Item 🍔</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <label>Food Name</label>
+    <input name="FoodName" class="form-control" required />
+
+    <label>Description</label>
+    <input name="Description" class="form-control" />
+
+    <label>Price</label>
+    <input name="Price" class="form-control" required />
+
+    <label>Veg?</label>
+    <select name="IsVeg" class="form-control">
+        <option value="true">Veg</option>
+        <option value="false">Non Veg</option>
+    </select>
+
+    <label>Select Restaurant</label>
+    @Html.DropDownListFor(x => x.RestaurantId,
+        ViewBag.Restaurants as SelectList,
+        "--Select Restaurant--",
+        new { @class = "form-control" })
+
+    <label>Select Category</label>
+    @Html.DropDownListFor(x => x.CategoryId,
+        ViewBag.Categories as SelectList,
+        "--Select Category--",
+        new { @class = "form-control" })
+
+    <label>Upload Image</label>
+    <input type="file" name="file" class="form-control" />
+
+    <br />
+    <button class="btn btn-primary">Add Food</button>
+</form>
+
+<div style="color:green">@ViewBag.Msg</div>

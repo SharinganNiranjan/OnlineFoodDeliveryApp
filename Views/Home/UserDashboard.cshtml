@@ -1,0 +1,142 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.Food>
+
+<style>
+    /* Hero Section */
+    .hero-section {
+        height: 260px;
+        background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/Images/food-banner.jpg');
+        background-size: cover;
+        background-position: center;
+        border-radius: 20px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    /* Card Hover Effect */
+    .card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border-radius: 15px;
+    }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+    /* Rounded Buttons */
+    .btn {
+        border-radius: 50px;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <!-- HERO BANNER -->
+    <div class="hero-section">
+        <div>
+            <h1 class="fw-bold">Craving Something Delicious? 🍕</h1>
+            <p>Fast delivery • Fresh food • Secure payment</p>
+        </div>
+    </div>
+
+    <!-- SEARCH + SORT -->
+    <div class="card shadow-sm p-4 mb-4">
+        <div class="row g-3 align-items-center">
+
+            <div class="col-md-5">
+                <input type="text"
+                       id="liveSearch"
+                       placeholder="Search food or restaurant..."
+                       class="form-control form-control-lg rounded-pill" />
+            </div>
+
+            <div class="col-md-3">
+                <select id="sortSelect"
+                        class="form-select form-select-lg rounded-pill">
+                    <option value="">Sort By</option>
+                    <option value="price_asc">Price Low → High</option>
+                    <option value="price_desc">Price High → Low</option>
+                    <option value="name_asc">Name A → Z</option>
+                    <option value="name_desc">Name Z → A</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 text-end">
+                <a href="/Home/ViewCart"
+                   class="btn btn-dark btn-lg px-4">
+                    🛒 View Cart
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOD LIST -->
+    <div id="foodContainer">
+        @Html.Partial("Foodlistui", Model)
+    </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+    function loadFood() {
+
+        var searchValue = $("#liveSearch").val();
+        var sortValue = $("#sortSelect").val();
+
+        $.get("/Home/LiveSearch",
+            { term: searchValue, sort: sortValue },
+            function (data) {
+
+                $("#foodContainer").fadeOut(100, function () {
+                    $(this).html(data).fadeIn(200);
+                });
+
+            });
+    }
+
+    // Real-time typing
+    var timer;
+    $("#liveSearch").on("keyup", function () {
+
+        clearTimeout(timer);
+
+        timer = setTimeout(function () {
+            loadFood();
+        }, 300);
+    });
+
+    // Sorting
+    $("#sortSelect").on("change", function () {
+        loadFood();
+    });
+
+    // ADD TO CART CLICK
+    $(document).on("click", ".addCartBtn", function () {
+
+        var id = $(this).data("id");
+
+        $.post('/Home/AddToCart', { id: id }, function (res) {
+
+            if (res.success) {
+                alert("🔥 Item added to cart successfully!");
+            } else {
+                alert("Please login first.");
+                window.location.href = "/Account/Login";
+            }
+
+        }).fail(function () {
+            alert("Something went wrong!");
+        });
+
+    });
+
+</script>
+

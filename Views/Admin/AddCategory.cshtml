@@ -1,0 +1,17 @@
+﻿@model OnlineFoodDeliveryApp.Models.FoodCategory
+@{
+    ViewBag.Title = "Add Food Category";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2></h2>
+
+<form method="post">
+    <label>Category Name</label>
+    <input name="CategoryName" class="form-control" required />
+
+    <br />
+    <button class="btn btn-warning">Add Category</button>
+</form>
+
+<div style="color:green">@ViewBag.Msg</div>

@@ -1,0 +1,32 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.Order>
+@{
+    ViewBag.Title = "View All Orders";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>All Orders</h2>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>OrderId</th>
+        <th>User</th>
+        <th>Restaurant</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Address</th>
+    </tr>
+
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.OrderId</td>
+            <td>@(o.User != null ? o.User.Name : "N/A")</td>
+            <td>@(o.Restaurant != null ? o.Restaurant.RestaurantName : "N/A")</td>
+            <td>₹@o.TotalAmount</td>
+            <td>@o.Status</td>
+            <td>@o.OrderDate.ToString("dd MMM yyyy hh:mm tt")</td>
+            <td>@o.DeliveryAddress</td>
+        </tr>
+    }
+</table>

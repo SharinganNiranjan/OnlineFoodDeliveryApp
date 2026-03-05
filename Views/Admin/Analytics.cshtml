@@ -1,0 +1,72 @@
+﻿@{
+    ViewBag.Title = "Analytics";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2 class="mb-4 fw-bold">📊 Business Analytics</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 text-center">
+            <h6>Total Revenue</h6>
+            <h2 class="text-success fw-bold">₹@ViewBag.Revenue</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 text-center">
+            <h6>Most Ordered Food</h6>
+            <h5 class="fw-bold">@ViewBag.TopFood</h5>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 text-center">
+            <h6>Top Restaurant</h6>
+            <h5 class="fw-bold">@ViewBag.TopRestaurant</h5>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow-sm p-4 mt-5">
+    <h5 class="mb-3">📈 Monthly Revenue Trend</h5>
+    <canvas id="revenueChart" height="120"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+
+    const revenueChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [@Html.Raw(ViewBag.ChartLabels)],
+            datasets: [{
+                label: 'Revenue',
+                data: [@ViewBag.ChartData],
+                tension: 0.4,
+                fill: true,
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // 🔥 AUTO REFRESH EVERY 10 SECONDS
+    setInterval(function () {
+        location.reload();
+    }, 10000);
+</script>

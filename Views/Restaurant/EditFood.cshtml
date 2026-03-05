@@ -1,0 +1,37 @@
+﻿@model OnlineFoodDeliveryApp.Models.Food
+
+<h2>Edit Food</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    @Html.HiddenFor(x => x.FoodId)
+
+    <label>Name</label>
+    @Html.TextBoxFor(x => x.FoodName, new { @class = "form-control" })
+
+    <label>Description</label>
+    @Html.TextBoxFor(x => x.Description, new { @class = "form-control" })
+
+    <label>Price</label>
+    @Html.TextBoxFor(x => x.Price, new { @class = "form-control" })
+
+    <label>Category</label>
+    @Html.DropDownListFor(x => x.CategoryId,
+    ViewBag.Categories as SelectList,
+    new { @class = "form-control" })
+
+    <label>Veg/NonVeg</label>
+    @Html.DropDownListFor(x => x.IsVeg,
+    new SelectList(new[]{
+        new {Value="true",Text="Veg"},
+        new {Value="false",Text="NonVeg"}
+    }, "Value", "Text"),
+    new { @class = "form-control" })
+
+    <label>Upload New Image</label>
+    <input type="file" name="file" class="form-control" />
+
+    <br />
+    <button class="btn btn-success">Update</button>
+
+</form>

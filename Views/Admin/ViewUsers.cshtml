@@ -1,0 +1,49 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.User>
+@{
+    ViewBag.Title = "Users";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">All Users</h2>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.UserId</td>
+            <td>@u.Name</td>
+            <td>@u.Email</td>
+            <td>
+                @{
+                    string role = "";
+                    if (u.RoleId == 1) { role = "Admin"; }
+                    else if (u.RoleId == 2) { role = "Restaurant Owner"; }
+                    else { role = "User"; }
+                }
+                @role
+            </td>
+            <td>
+                @(u.IsActive ? "Active" : "Inactive")
+            </td>
+            <td>
+                @if (u.RoleId != 1)  // prevent deleting admin
+                {
+                    <a href="/Admin/DeleteUser/@u.UserId"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this user?')">
+                        Delete
+                    </a>
+                }
+            </td>
+        </tr>
+    }
+</table>

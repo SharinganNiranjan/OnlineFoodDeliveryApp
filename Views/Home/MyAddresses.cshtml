@@ -1,0 +1,33 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.UserAddress>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>📍 My Addresses</h2>
+
+<a href="/Home/AddAddress" class="btn btn-success">+ Add New Address</a>
+
+<table class="table mt-3">
+    <tr>
+        <th>Address</th>
+        <th>City</th>
+        <th>Pincode</th>
+        <th>Type</th>
+        <th></th>
+    </tr>
+
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.FullAddress</td>
+            <td>@a.City</td>
+            <td>@a.Pincode</td>
+            <td>@a.AddressType</td>
+            <td>
+                <a href="/Home/DeleteAddress/@a.AddressId"
+                   class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<a href="/Home/UserDashboard" class="btn btn-dark">Back</a>

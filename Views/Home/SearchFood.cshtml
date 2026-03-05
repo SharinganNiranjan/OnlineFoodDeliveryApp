@@ -1,0 +1,28 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.Food>
+
+<h2>Search Results for "@ViewBag.Search"</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Food</th>
+        <th>Restaurant</th>
+        <th>Price</th>
+        <th>Veg/NonVeg</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td>@f.FoodName</td>
+            <td>@f.Restaurant.RestaurantName</td>
+            <td>₹@f.Price</td>
+            <td>@(f.IsVeg ? "Veg" : "NonVeg")</td>
+            <td>
+                <a href="/Home/OrderFood/@f.FoodId" class="btn btn-success">
+                    Order
+                </a>
+            </td>
+        </tr>
+    }
+</table>

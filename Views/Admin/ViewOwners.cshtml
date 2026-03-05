@@ -1,0 +1,32 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.User>
+@{
+    ViewBag.Title = "View All Owners";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>Restaurant Owners</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.Name</td>
+            <td>@u.Email</td>
+            <td>@u.Phone</td>
+            <td>
+                <a href="/Admin/DeleteOwner/@u.UserId"
+                   class="btn btn-danger"
+                   onclick="return confirm('Delete this owner?')">
+                    Delete Owner
+                </a>
+            </td>
+        </tr>
+    }
+</table>

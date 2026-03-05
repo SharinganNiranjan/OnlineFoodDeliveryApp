@@ -1,0 +1,31 @@
+﻿@model OnlineFoodDeliveryApp.Models.Restaurant
+
+@{
+    ViewBag.Title = "Add Restaurant";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+
+<form method="post">
+
+    <label>Restaurant Name</label>
+    <input name="RestaurantName" class="form-control" required />
+
+    <label>Location</label>
+    <input name="Location" class="form-control" required />
+
+    <label>Image URL</label>
+    <input name="ImageUrl" class="form-control" />
+
+    <label>Cuisine Type</label>
+    <input name="CuisineType" class="form-control" placeholder="Veg / Non-Veg / Multi" />
+
+    <label>Select Owner</label>
+    @Html.DropDownListFor(x => x.OwnerId, ViewBag.OwnerList as SelectList,
+        "--Select Owner--", new { @class = "form-control" })
+
+    <br />
+    <button class="btn btn-success">Add Restaurant</button>
+</form>
+
+<div style="color:green">@ViewBag.Msg</div>

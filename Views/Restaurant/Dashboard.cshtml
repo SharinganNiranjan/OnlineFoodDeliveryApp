@@ -1,0 +1,166 @@
+﻿@{
+    ViewBag.Title = "Restaurant Dashboard";
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">🍽 @ViewBag.RestaurantName Dashboard</h2>
+            <p class="text-muted mb-0">Manage orders, revenue and food items</p>
+        </div>
+
+        <!-- ACTION BUTTONS (PRO POSITION) -->
+        <div class="d-flex gap-3">
+            <a href="/Restaurant/AddFood" class="btn btn-success shadow">
+                <i class="fa fa-plus"></i> Add Food
+            </a>
+
+            <a href="/Restaurant/MyFoods" class="btn btn-dark shadow">
+                <i class="fa fa-utensils"></i> Manage Foods
+            </a>
+
+            <a href="/Restaurant/MyOrders" class="btn btn-primary shadow">
+                <i class="fa fa-box"></i> Orders
+            </a>
+        </div>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card stat-card bg1">
+                <i class="fa fa-burger"></i>
+                <h6>Total Foods</h6>
+                <h2 id="foodCount">@ViewBag.TotalFoods</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card stat-card bg2">
+                <i class="fa fa-receipt"></i>
+                <h6>Total Orders</h6>
+                <h2 id="orderCount">@ViewBag.TotalOrders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card stat-card bg3">
+                <i class="fa fa-check-circle"></i>
+                <h6>Delivered Orders</h6>
+                <h2>@ViewBag.Delivered</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card stat-card bg4">
+                <i class="fa fa-money-bill"></i>
+                <h6>Total Revenue</h6>
+                <h2>₹<span id="revenue">@ViewBag.Revenue</span></h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHART SECTION -->
+    <div class="row g-4">
+
+        <div class="col-md-8">
+            <div class="card p-4 shadow">
+                <h5 class="mb-3">📈 Weekly Orders</h5>
+                <canvas id="orderChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow text-center">
+                <h5 class="mb-3">📊 Order Status</h5>
+                <canvas id="circleChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    .stat-card {
+        padding: 25px;
+        border-radius: 18px;
+        color: white;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .stat-card i {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+    .bg1 {
+        background: linear-gradient(45deg,#ff6b6b,#ff9f43);
+    }
+
+    .bg2 {
+        background: linear-gradient(45deg,#4facfe,#00f2fe);
+    }
+
+    .bg3 {
+        background: linear-gradient(45deg,#43e97b,#38f9d7);
+    }
+
+    .bg4 {
+        background: linear-gradient(45deg,#fa709a,#fee140);
+    }
+</style>
+
+<script>
+// WEEKLY BAR CHART
+var weeklyData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Weekly));
+
+var labels = [];
+var values = [];
+
+weeklyData.forEach(x => {
+    labels.push(x.Day);
+    values.push(x.Count);
+});
+
+new Chart(document.getElementById('orderChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Orders',
+            data: values,
+            backgroundColor: '#ff4d4d'
+        }]
+    }
+});
+
+// REAL ORDER STATUS CHART
+var delivered = @ViewBag.Delivered;
+var pending = @ViewBag.Pending;
+
+new Chart(document.getElementById('circleChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Delivered', 'Pending'],
+        datasets: [{
+            data: [delivered, pending],
+            backgroundColor: ['#28a745', '#ffc107']
+        }]
+    },
+    options: { cutout: '70%' }
+});
+</script>

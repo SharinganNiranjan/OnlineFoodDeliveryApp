@@ -1,0 +1,25 @@
+﻿@model OnlineFoodDeliveryApp.Models.User
+@{
+    ViewBag.Title = "Add Owner";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<h2>Add Restaurant Owner</h2>
+
+<form method="post">
+    <label>Name</label>
+    <input name="Name" class="form-control" required />
+
+    <label>Email</label>
+    <input name="Email" class="form-control" required />
+
+    <label>Password</label>
+    <input name="Password" class="form-control" required />
+
+    <label>Phone</label>
+    <input name="Phone" class="form-control" />
+
+    <br />
+    <button class="btn btn-primary">Add Owner</button>
+</form>
+
+<div style="color:green">@ViewBag.Msg</div>

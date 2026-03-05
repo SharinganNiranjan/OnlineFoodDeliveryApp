@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Admin Panel</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f6f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Main Wrapper */
+        .admin-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #1e1e2f;
+            color: white;
+            padding: 25px;
+        }
+
+            .sidebar h4 {
+                font-weight: 600;
+                margin-bottom: 30px;
+            }
+
+            .sidebar a {
+                display: block;
+                color: #bbb;
+                padding: 10px 0;
+                text-decoration: none;
+                transition: 0.2s;
+            }
+
+                .sidebar a:hover {
+                    color: white;
+                    padding-left: 8px;
+                }
+
+        .logout-btn {
+            background: #ff4d4d;
+            color: white !important;
+            border-radius: 20px;
+            padding: 6px 15px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* Right Section */
+        .main-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* Footer */
+        .admin-footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h4>⚙ Admin Panel</h4>
+
+            <a href="/Admin/AdminDashboard"><i class="fa fa-home"></i> Dashboard</a>
+            <a href="/Admin/Analytics"><i class="fa fa-chart-line"></i> Analytics</a>
+
+            <hr style="border-color:#444;" />
+
+            <a href="/Admin/ViewUsers"><i class="fa fa-users"></i> View Users</a>
+            <a href="/Admin/AddOwner"><i class="fa fa-user-plus"></i> Add Owner</a>
+
+            <hr style="border-color:#444;" />
+
+            <a href="/Admin/ViewRestaurants"><i class="fa fa-store"></i> View Restaurants</a>
+            <a href="/Admin/AddRestaurant"><i class="fa fa-store-alt"></i> Add Restaurant</a>
+
+            <hr style="border-color:#444;" />
+
+            <a href="/Admin/ViewFoods"><i class="fa fa-burger"></i> View Foods</a>
+            <a href="/Admin/AddFood"><i class="fa fa-plus"></i> Add Food</a>
+            <a href="/Admin/AddCategory"><i class="fa fa-list"></i> Add Category</a>
+
+            <hr style="border-color:#444;" />
+
+            <a href="/Admin/ViewOrders"><i class="fa fa-box"></i> View Orders</a>
+
+            <a href="/Account/Logout" class="logout-btn">Logout</a>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="main-section">
+
+            <div class="content">
+                @RenderBody()
+            </div>
+
+            <footer class="admin-footer">
+                © @DateTime.Now.Year FoodExpress | Admin Panel
+            </footer>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

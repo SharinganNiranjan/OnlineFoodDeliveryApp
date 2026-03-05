@@ -1,0 +1,23 @@
+﻿@model OnlineFoodDeliveryApp.Models.Food
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Order Food</h2>
+
+<h3>@Model.FoodName</h3>
+<p>Price: ₹@Model.Price</p>
+
+<form method="post">
+    <input type="hidden" name="FoodId" value="@Model.FoodId" />
+
+    <label>Quantity</label>
+    <input type="number" name="qty" class="form-control" required />
+
+    <br />
+    <button class="btn btn-success">Place Order</button>
+
+    <div style="color:green">@ViewBag.Msg</div>
+</form>
+
+
+

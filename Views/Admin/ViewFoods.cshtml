@@ -1,0 +1,30 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.Food>
+@{
+    ViewBag.Title = "View All Fooditems";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>All Foods</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Restaurant</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td><img src="@f.ImageUrl" width="70" /></td>
+            <td>@f.FoodName</td>
+            <td>₹@f.Price</td>
+            <td>@f.RestaurantId</td>
+            <td>
+                <a href="/Admin/DeleteFood/@f.FoodId" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

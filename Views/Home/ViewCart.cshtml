@@ -1,0 +1,79 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.Cart>
+@{
+    ViewBag.Title = "My Cart";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<h2 style="text-align:center">🛒 My Cart</h2>
+
+@if (!Model.Any())
+{
+    <div style="text-align:center;margin-top:30px">
+        <h4>Your cart is empty 😔</h4>
+        <a href="/Home/UserDashboard" class="btn btn-dark mt-2">
+            Browse Food
+        </a>
+    </div>
+}
+else
+{
+    <table class="table table-bordered text-center">
+        <tr>
+            <th>Food</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+
+        @{
+            decimal total = 0;
+        }
+
+        @foreach (var c in Model)
+        {
+            var itemTotal = c.Quantity * c.Food.Price;
+            total += itemTotal;
+
+            <tr>
+                <td style="vertical-align:middle">
+                    <b>@c.Food.FoodName</b>
+                </td>
+
+                <td style="vertical-align:middle">
+
+                    <!-- Decrease -->
+                    <a href="/Home/UpdateQuantity/@c.CartId?change=-1"
+                       class="btn btn-danger btn-sm">
+                        -
+                    </a>
+
+                    <span style="margin:0 15px;font-weight:bold;font-size:18px">
+                        @c.Quantity
+                    </span>
+
+                    <!-- Increase -->
+                    <a href="/Home/UpdateQuantity/@c.CartId?change=1"
+                       class="btn btn-success btn-sm">
+                        +
+                    </a>
+
+                </td>
+
+                <td style="vertical-align:middle">
+                    ₹@itemTotal
+                </td>
+            </tr>
+        }
+
+        <tr style="background:#f8f8f8">
+            <th colspan="2">Total</th>
+            <th>₹@total</th>
+        </tr>
+    </table>
+
+    <div style="text-align:right">
+        <a href="/Home/Checkout" class="btn btn-success">
+            Proceed to Checkout
+        </a>
+    </div>
+}

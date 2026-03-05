@@ -1,0 +1,40 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.Food>
+
+<div class="row">
+    @foreach (var f in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm h-100">
+
+                <img src="@f.ImageUrl"
+                     class="card-img-top"
+                     style="height:180px;object-fit:cover;" />
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="fw-bold">@f.FoodName</h5>
+                    <p class="fw-bold fs-5 text-danger">₹@f.Price</p>
+
+                    <p>@(f.IsVeg ? "🟢 Veg" : "🔴 Non-Veg")</p>
+                    <p class="text-muted small">
+                        @f.Restaurant.RestaurantName
+                    </p>
+
+                    <div class="mt-auto">
+                        <button class="btn btn-success w-100 mb-2 addCartBtn"
+                                data-id="@f.FoodId">
+                            Add to Cart
+                        </button>
+
+
+                        <a href="/Home/BuyNow/@f.FoodId"
+                           class="btn btn-danger w-100">
+                            Order Now
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>

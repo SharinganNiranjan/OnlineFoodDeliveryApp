@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineFoodDeliveryApp", "OnlineFoodDeliveryApp.csproj", "{7BDDFF44-01DD-4011-BE1B-CE77DEF87F58}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineFoodDeliveryApp.Tests", "..\OnlineFoodDeliveryApp.Tests\OnlineFoodDeliveryApp.Tests.csproj", "{266E01DC-31A4-4F56-B538-C7BAD56F1271}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7BDDFF44-01DD-4011-BE1B-CE77DEF87F58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7BDDFF44-01DD-4011-BE1B-CE77DEF87F58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7BDDFF44-01DD-4011-BE1B-CE77DEF87F58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7BDDFF44-01DD-4011-BE1B-CE77DEF87F58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{266E01DC-31A4-4F56-B538-C7BAD56F1271}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{266E01DC-31A4-4F56-B538-C7BAD56F1271}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{266E01DC-31A4-4F56-B538-C7BAD56F1271}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{266E01DC-31A4-4F56-B538-C7BAD56F1271}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {658C1A00-E188-49B6-869E-37326B05F06A}
+	EndGlobalSection
+EndGlobal

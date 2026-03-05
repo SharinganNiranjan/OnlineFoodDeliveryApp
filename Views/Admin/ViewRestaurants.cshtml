@@ -1,0 +1,51 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.Restaurant>
+@{
+    ViewBag.Title = "View All Restaurants";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">🏪 All Restaurants</h2>
+
+<table class="table table-hover table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Cuisine</th>
+            <th>Owner</th>
+            <th>Status</th>
+            <th width="120">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.RestaurantName</td>
+                <td>@r.Location</td>
+                <td>@r.CuisineType</td>
+                <td>
+                    @(r.Owner != null ? r.Owner.Name : "N/A")
+                </td>
+                <td>
+                    @if (r.IsActive)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactive</span>
+                    }
+                </td>
+                <td>
+                    <a href="/Admin/DeleteRestaurant/@r.RestaurantId"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Are you sure?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

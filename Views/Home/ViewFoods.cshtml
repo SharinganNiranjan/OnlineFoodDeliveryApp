@@ -1,0 +1,61 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.Food>
+@{
+    ViewBag.Title = "View All Foods";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">🍔 All Food Items</h2>
+
+<table class="table table-bordered table-hover shadow-sm bg-white">
+    <thead class="table-dark">
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Restaurant</th>
+            <th>Status</th>
+            <th width="120">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var f in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(f.ImageUrl))
+                    {
+                        <img src="@f.ImageUrl" width="70" height="60" style="object-fit:cover;border-radius:8px;" />
+                    }
+                </td>
+
+                <td>@f.FoodName</td>
+
+                <td>₹@f.Price</td>
+
+                <td>
+                    @(f.Restaurant != null ? f.Restaurant.RestaurantName : "N/A")
+                </td>
+
+                <td>
+                    @if (f.IsAvailable)
+                    {
+                        <span class="badge bg-success">Available</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Not Available</span>
+                    }
+                </td>
+
+                <td>
+                    <a href="/Admin/DeleteFood/@f.FoodId"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this food item?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

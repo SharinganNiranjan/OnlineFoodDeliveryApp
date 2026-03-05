@@ -1,0 +1,25 @@
+﻿@model List<OnlineFoodDeliveryApp.Models.FoodCategory>
+@{
+    ViewBag.Title = "View Cateories";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>Food Categories</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Category</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.CategoryName</td>
+            <td>
+                <a href="/Admin/DeleteCategory/@c.CategoryId"
+                   class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

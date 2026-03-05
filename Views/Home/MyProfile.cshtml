@@ -1,0 +1,113 @@
+﻿@model OnlineFoodDeliveryApp.Models.User
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2 style="text-align:center">👤 My Profile</h2>
+
+<div style="width:500px;margin:auto;background:white;
+padding:30px;border-radius:15px;box-shadow:0 0 10px gray">
+
+    <form method="post" enctype="multipart/form-data">
+
+        <div style="text-align:center">
+
+            @if (Model.ImagePath != null)
+            {
+                <img src="@Model.ImagePath" width="120"
+                     style="border-radius:50%;height:120px;object-fit:cover" />
+            }
+            else
+            {
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                     width="120" />
+            }
+
+            <br /><br />
+
+            <input type="file" name="file" class="form-control" />
+
+        </div>
+
+        <label class="mt-3">Name</label>
+        <input name="Name" value="@Model.Name" class="form-control" />
+
+        <label class="mt-2">Email</label>
+        <input value="@Model.Email" class="form-control" readonly />
+
+        <label class="mt-2">Password</label>
+        <input name="Password" value="@Model.Password" class="form-control" />
+
+        <label class="mt-2">Phone</label>
+        <input name="Phone" value="@Model.Phone" class="form-control" />
+
+        <br />
+
+        <button class="btn btn-success w-100">Update Profile</button>
+
+        @if (ViewBag.Msg != null)
+        {
+            <p style="color:green">@ViewBag.Msg</p>
+        }
+
+    </form>
+    <hr />
+    @if (TempData["Error"] != null)
+    {
+        <p style="color:red">@TempData["Error"]</p>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <p style="color:green">@TempData["Success"]</p>
+    }
+
+    <h4>📍 My Addresses</h4>
+
+    <a href="/Home/AddAddress" class="btn btn-success btn-sm mb-2">
+        + Add New Address
+    </a>
+
+    @if (ViewBag.Addresses != null)
+    {
+        var addresses = ViewBag.Addresses as List<OnlineFoodDeliveryApp.Models.UserAddress>;
+
+        if (addresses.Any())
+        {
+            <table class="table table-bordered">
+                <tr>
+                    <th>Address</th>
+                    <th>City</th>
+                    <th>Pincode</th>
+                    <th>Type</th>
+                    <th></th>
+                </tr>
+
+                @foreach (var a in addresses)
+                {
+                    <tr>
+                        <td>@a.FullAddress</td>
+                        <td>@a.City</td>
+                        <td>@a.Pincode</td>
+                        <td>@a.AddressType</td>
+                        <td>
+                            <a href="/Home/DeleteAddress/@a.AddressId"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </table>
+        }
+        else
+        {
+            <p>No addresses added yet.</p>
+        }
+    }
+
+    <br />
+    <div style="text-align:center">
+        <a href="/Home/UserDashboard" class="btn btn-dark">⬅ Back</a>
+    </div>
+
+</div>
